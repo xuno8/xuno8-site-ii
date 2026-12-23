@@ -73,10 +73,6 @@ UnoCSS preset-icons — prefix format: `i-{collection}-{icon}`
 
 - **pre-commit**: Husky + lint-staged — auto-runs `eslint --fix` and `prettier --write` on staged files
 
-<!-- MANUAL ADDITIONS START -->
+## Gallery uploads
 
-## Workflow
-
-- When designing or implementing frontend work, use the `frontend-aesthetics-enforcer` subagent to review visual quality and avoid generic AI-style aesthetics.
-
-<!-- MANUAL ADDITIONS END -->
+Use [`$upload-photos`](.agents/skills/upload-photos/SKILL.md) to prepare new gallery photos, upload them to R2, and update `src/data/photos.yaml`.

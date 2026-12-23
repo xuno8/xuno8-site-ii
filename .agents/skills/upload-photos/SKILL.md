@@ -1,7 +1,6 @@
 ---
 name: upload-photos
 description: Rename, convert, and upload new gallery photos to Cloudflare R2, then update photos.yaml. Use when the user has new photos to add to the gallery.
-argument-hint: "[source-directory]"
 ---
 
 Process and upload new gallery photos to Cloudflare R2.
