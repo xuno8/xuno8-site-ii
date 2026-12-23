@@ -10,11 +10,7 @@ const props = defineProps<{
   currentIndex: number;
 }>();
 
-const emit = defineEmits<{
-  close: [];
-  next: [];
-  prev: [];
-}>();
+const emit = defineEmits<(event: 'close' | 'next' | 'prev') => void>();
 
 const current = computed(() => props.images[props.currentIndex]);
 const hasCaption = computed(

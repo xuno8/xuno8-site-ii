@@ -10,6 +10,7 @@ if (typeof window !== 'undefined') {
   }
 
   currentMode.listen((mode) => {
+    document.documentElement.dataset.theme = mode;
     const favicons = window.__FAVICONS__;
     if (favicons) {
       const link = document.getElementById('favicon') as HTMLLinkElement | null;

@@ -80,11 +80,6 @@ function buildEntryTimeline(skipFadeIn = false): gsap.core.Timeline {
     onComplete: () => {
       animationDone.value = true;
       terminalState.value = 'idle';
-      nextTick(() => {
-        if (isDesktop.value) {
-          hiddenInputRef.value?.focus();
-        }
-      });
     },
   });
 
@@ -269,10 +264,14 @@ function handleInputBlur() {
   inputFocused.value = false;
 }
 
-// Auto-focus when animation finishes
+// The intro can finish while the visitor is scrolling or using the mode button.
 watch(animationDone, (done) => {
   if (done && isDesktop.value) {
-    nextTick(() => hiddenInputRef.value?.focus());
+    nextTick(() => {
+      if (document.activeElement === document.body && window.scrollY === 0) {
+        hiddenInputRef.value?.focus({ preventScroll: true });
+      }
+    });
   }
 });
 

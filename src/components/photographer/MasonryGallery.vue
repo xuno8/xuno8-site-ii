@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGsapContext } from '@/composables/useGsapContext';
@@ -38,6 +38,15 @@ function onImageError(index: number) {
 function onImageLoad(index: number) {
   loadedImages.value.add(index);
 }
+
+// A direct ?m=p visit can load cached thumbnails before Vue attaches @load.
+onMounted(() => {
+  galleryRef.value?.querySelectorAll<HTMLImageElement>('.gallery-img').forEach((img, index) => {
+    if (!img.complete) return;
+    if (img.naturalWidth) onImageLoad(index);
+    else onImageError(index);
+  });
+});
 
 useGsapContext(() => {
   if (prefersReducedMotion.value) return;
@@ -106,9 +115,8 @@ useGsapContext(() => {
       </div>
     </div>
 
-    <Teleport to="body">
+    <Teleport v-if="isVisible" to="body">
       <Lightbox
-        v-if="isVisible"
         :images="images"
         :current-index="currentIndex"
         @close="close"
